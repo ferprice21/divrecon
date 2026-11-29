@@ -1,0 +1,16 @@
+{
+  "_note": "Fictional demonstration data only. USD. Accounts are loaded by every reset; events and payments are loaded only by `npm run db:demo`.",
+  "accounts": [
+    { "code": "ACC-01", "name": "Harbor Growth Fund (fictional)" },
+    { "code": "ACC-02", "name": "Coastal Income Fund (fictional)" },
+    { "code": "ACC-03", "name": "Mangrove Balanced Fund (fictional)" }
+  ],
+  "demoEvents": [
+    { "account": "ACC-01", "ticker": "AAPL", "shares": "1000", "rate": "0.45",   "withholding": "15", "payDate": "2026-11-13",
+      "payments": [ { "amount": "350.00", "receivedDate": "2026-11-14" } ] },
+    { "account": "ACC-02", "ticker": "KO",   "shares": "2500", "rate": "0.12",   "withholding": "0",  "payDate": "2026-11-14",
+      "payments": [ { "amount": "300.00", "receivedDate": "2026-11-14" } ] },
+    { "account": "ACC-03", "ticker": "MSFT", "shares": "333",  "rate": "0.1234", "withholding": "15", "payDate": "2026-11-20",
+      "payments": [] }
+  ]
+}
