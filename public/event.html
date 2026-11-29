@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DivRecon · Event detail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">DivRecon</a>
+    <span class="tagline">Dividend reconciliation · fictional data · USD</span>
+    <nav><a href="/">Dashboard</a><a href="/event-form.html" class="button">+ New event</a></nav>
+  </header>
+
+  <main class="narrow">
+    <p><a href="/">← Back to dashboard</a></p>
+    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+    <p id="detail-state" class="state">Loading event…</p>
+
+    <div id="detail" class="hidden">
+      <div class="detail-head">
+        <h1 id="event-title"></h1>
+        <span id="event-status"></span>
+      </div>
+      <p class="muted" id="event-sub"></p>
+
+      <section class="panel">
+        <h2>Calculation</h2>
+        <table class="calc">
+          <tbody>
+            <tr><th>Gross (<span id="calc-formula"></span>)</th><td class="num" id="calc-gross"></td></tr>
+            <tr><th>Withholding tax (<span id="calc-tax-rate"></span>)</th><td class="num" id="calc-tax"></td></tr>
+            <tr class="strong"><th>Expected net</th><td class="num" id="calc-net"></td></tr>
+            <tr><th>Received (<span id="calc-count"></span>)</th><td class="num" id="calc-received"></td></tr>
+            <tr class="strong"><th>Difference (received − expected)</th><td class="num" id="calc-diff"></td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Rounding: half up to the cent, once for gross and once for tax.</p>
+        <div class="actions" id="event-actions">
+          <a class="button secondary" id="edit-link" href="#">Edit event</a>
+          <button type="button" class="danger" id="delete-event">Delete event</button>
+          <span class="muted" id="locked-note"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Payments received</h2>
+        <p id="payments-empty" class="state">No payments recorded yet.</p>
+        <table id="payments-table" class="hidden">
+          <thead><tr><th>Received date</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="payments-body"></tbody>
+        </table>
+
+        <h3>Record payment</h3>
+        <form id="payment-form" class="form inline-form" novalidate>
+          <label>Amount (USD)
+            <input name="amount" id="amount" inputmode="decimal" placeholder="e.g. 350.00">
+            <span class="field-error" data-error-for="amount"></span>
+          </label>
+          <label>Received date
+            <input name="receivedDate" id="receivedDate" type="date">
+            <span class="field-error" data-error-for="receivedDate"></span>
+          </label>
+          <div class="actions"><button type="submit" id="pay-button">Record payment</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script src="event.js"></script>
+</body>
+</html>

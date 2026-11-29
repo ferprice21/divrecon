@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DivRecon · Breaks dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">DivRecon</a>
+    <span class="tagline">Dividend reconciliation · fictional data · USD</span>
+    <nav><a href="/" aria-current="page">Dashboard</a><a href="/event-form.html" class="button">+ New event</a></nav>
+  </header>
+
+  <main>
+    <h1>Breaks dashboard</h1>
+    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+
+    <section class="cards" aria-label="Totals">
+      <div class="card"><span class="card-label">Expected net</span><span class="card-value" id="total-expected">—</span></div>
+      <div class="card"><span class="card-label">Received</span><span class="card-value" id="total-received">—</span></div>
+      <div class="card card-alert"><span class="card-label">Outstanding (short + unpaid)</span><span class="card-value" id="total-outstanding">—</span></div>
+      <div class="card"><span class="card-label">Over-received</span><span class="card-value" id="total-over">—</span></div>
+    </section>
+    <p class="muted" id="totals-scope">Totals for all events.</p>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Dividend events</h2>
+        <label class="filter">Status
+          <select id="status-filter">
+            <option value="All">All</option>
+            <option value="Unpaid">Unpaid</option>
+            <option value="Short">Short</option>
+            <option value="Over">Over</option>
+            <option value="Matched">Matched</option>
+          </select>
+        </label>
+      </div>
+      <p id="list-state" class="state">Loading events…</p>
+      <table id="events-table" class="hidden">
+        <thead>
+          <tr>
+            <th>Pay date</th><th>Account</th><th>Ticker</th><th class="num">Shares</th>
+            <th class="num">Expected net</th><th class="num">Received</th><th class="num">Difference</th>
+            <th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

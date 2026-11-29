@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DivRecon · Dividend event</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">DivRecon</a>
+    <span class="tagline">Dividend reconciliation · fictional data · USD</span>
+    <nav><a href="/">Dashboard</a><a href="/event-form.html" class="button">+ New event</a></nav>
+  </header>
+
+  <main class="narrow">
+    <h1 id="form-title">New dividend event</h1>
+    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+
+    <!-- novalidate: the server is the authority on validation and returns per-field messages. -->
+    <form id="event-form" class="panel form" novalidate>
+      <label>Account
+        <select name="accountId" id="accountId"><option value="">Loading accounts…</option></select>
+        <span class="field-error" data-error-for="accountId"></span>
+      </label>
+      <label>Ticker
+        <input name="ticker" id="ticker" autocomplete="off" placeholder="e.g. AAPL" maxlength="20">
+        <span class="field-error" data-error-for="ticker"></span>
+      </label>
+      <div class="row">
+        <label>Shares held
+          <input name="shares" id="shares" inputmode="numeric" placeholder="e.g. 1000">
+          <span class="field-error" data-error-for="shares"></span>
+        </label>
+        <label>Rate per share (USD)
+          <input name="rate" id="rate" inputmode="decimal" placeholder="e.g. 0.45">
+          <span class="field-error" data-error-for="rate"></span>
+        </label>
+      </div>
+      <div class="row">
+        <label>Withholding %
+          <input name="withholding" id="withholding" inputmode="decimal" placeholder="e.g. 15">
+          <span class="field-error" data-error-for="withholding"></span>
+        </label>
+        <label>Pay date
+          <input name="payDate" id="payDate" type="date">
+          <span class="field-error" data-error-for="payDate"></span>
+        </label>
+      </div>
+      <p class="muted">Gross, tax and expected net are calculated by the server when you save.</p>
+      <div class="actions">
+        <button type="submit" id="save-button">Save event</button>
+        <a href="/" id="cancel-link" class="button secondary">Cancel</a>
+      </div>
+    </form>
+  </main>
+  <script src="app.js"></script>
+  <script src="event-form.js"></script>
+</body>
+</html>
