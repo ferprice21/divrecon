@@ -20,12 +20,13 @@ All data is **fictional** and in **USD**. There is no login, no real custodian f
 
 ## Prerequisites
 
-- **Node.js 20 or newer** (developed and tested with Node.js 22). Check with `node -v`.
+- **Node.js 22 or newer** (required by better-sqlite3 13; developed and tested with Node.js 22). Check with `node -v`.
 - npm (installed with Node.js).
 - A modern browser (Chrome, Edge, Firefox or Safari).
 
-`better-sqlite3` ships prebuilt binaries for macOS, Windows and Linux on current Node.js
-versions, so no compiler is normally needed.
+`better-sqlite3` ships prebuilt binaries for macOS, Windows and Linux, so no compiler is
+normally needed. If `npm ci` stops with a `node-gyp` error, install the build tools
+(macOS: `xcode-select --install`) and run `npm ci` again.
 
 ## Installation
 
